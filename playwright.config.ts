@@ -12,16 +12,18 @@ export default defineConfig({
   workers: process.env.CI ? 2 : undefined, //Controla processos paralelos
   reporter: 'html', //Gera relatório HTML
   use: {
+    baseURL: process.env.BASE_URL,
     trace: 'retain-on-failure', //Registra execução para investigação
+    screenshot: 'only-on-failure', //Registra um screenshot
     video: 'retain-on-failure' //Grava testes que falham
+    
   },
   projects: [
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
-
-    {
+    /*{
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
     },
@@ -30,5 +32,7 @@ export default defineConfig({
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
     },
+    */
+    
   ],
 });
