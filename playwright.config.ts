@@ -9,7 +9,8 @@ export default defineConfig({
   fullyParallel: true, // Permite execução paralela
   forbidOnly: !!process.env.CI, //Impede testes .only no CI
   retries: process.env.CI ? 2 : 0, //Tenta novamente testes que falharem no CI
-  workers: process.env.CI ? 2 : undefined, //Controla processos paralelos
+  workers: 1,
+  //workers: process.env.CI ? 2 : undefined, //Controla processos paralelos
   reporter: 'html', //Gera relatório HTML
   use: {
     baseURL: process.env.BASE_URL,
